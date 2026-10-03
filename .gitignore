@@ -1,0 +1,30 @@
+# ROS 2 / colcon generated directories
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Generated ROS graph files
+frames_*.gv
+frames_*.pdf
+
+# Backup URDF files
+*.backup
+*.backup_before_diffdrive_fix
+*.before_drive

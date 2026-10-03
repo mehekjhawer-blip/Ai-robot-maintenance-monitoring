@@ -1,0 +1,325 @@
+<?xml version="1.0"?>
+
+<robot name="maintenance_robot"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Robot dimensions -->
+
+    <xacro:property name="chassis_length" value="0.60"/>
+    <xacro:property name="chassis_width" value="0.40"/>
+    <xacro:property name="chassis_height" value="0.15"/>
+    <xacro:property name="chassis_mass" value="5.0"/>
+
+    <xacro:property name="wheel_radius" value="0.10"/>
+    <xacro:property name="wheel_width" value="0.05"/>
+    <xacro:property name="wheel_mass" value="0.50"/>
+
+
+    <!-- Root frame -->
+
+    <link name="base_footprint"/>
+
+
+    <!-- Main chassis -->
+
+    <link name="base_link">
+
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+
+            <material name="blue">
+                <color rgba="0.1 0.3 0.8 1.0"/>
+            </material>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <mass value="${chassis_mass}"/>
+
+            <inertia
+                ixx="0.1"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.1"
+                iyz="0.0"
+                izz="0.1"/>
+        </inertial>
+
+    </link>
+
+
+    <!-- Base footprint joint -->
+
+    <joint name="base_footprint_joint" type="fixed">
+
+        <parent link="base_footprint"/>
+
+        <child link="base_link"/>
+
+        <origin xyz="0 0 0.175" rpy="0 0 0"/>
+
+    </joint>
+
+
+    <!-- Front left wheel -->
+
+    <link name="front_left_wheel">
+
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+
+            <material name="black">
+                <color rgba="0.05 0.05 0.05 1.0"/>
+            </material>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <mass value="${wheel_mass}"/>
+
+            <inertia
+                ixx="0.002"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.002"
+                iyz="0.0"
+                izz="0.002"/>
+        </inertial>
+
+    </link>
+
+
+    <joint name="front_left_wheel_joint" type="continuous">
+
+        <parent link="base_link"/>
+
+        <child link="front_left_wheel"/>
+
+        <origin xyz="0.20 0.225 -0.075" rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+    </joint>
+
+
+    <!-- Front right wheel -->
+
+    <link name="front_right_wheel">
+
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+
+            <material name="black">
+                <color rgba="0.05 0.05 0.05 1.0"/>
+            </material>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <mass value="${wheel_mass}"/>
+
+            <inertia
+                ixx="0.002"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.002"
+                iyz="0.0"
+                izz="0.002"/>
+        </inertial>
+
+    </link>
+
+
+    <joint name="front_right_wheel_joint" type="continuous">
+
+        <parent link="base_link"/>
+
+        <child link="front_right_wheel"/>
+
+        <origin xyz="0.20 -0.225 -0.075" rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+    </joint>
+
+
+    <!-- Rear left wheel -->
+
+    <link name="rear_left_wheel">
+
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+
+            <material name="black">
+                <color rgba="0.05 0.05 0.05 1.0"/>
+            </material>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <mass value="${wheel_mass}"/>
+
+            <inertia
+                ixx="0.002"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.002"
+                iyz="0.0"
+                izz="0.002"/>
+        </inertial>
+
+    </link>
+
+
+    <joint name="rear_left_wheel_joint" type="continuous">
+
+        <parent link="base_link"/>
+
+        <child link="rear_left_wheel"/>
+
+        <origin xyz="-0.20 0.225 -0.075" rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+    </joint>
+
+
+    <!-- Rear right wheel -->
+
+    <link name="rear_right_wheel">
+
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+
+            <material name="black">
+                <color rgba="0.05 0.05 0.05 1.0"/>
+            </material>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+            </geometry>
+        </collision>
+
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <mass value="${wheel_mass}"/>
+
+            <inertia
+                ixx="0.002"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.002"
+                iyz="0.0"
+                izz="0.002"/>
+        </inertial>
+
+    </link>
+
+
+    <joint name="rear_right_wheel_joint" type="continuous">
+
+        <parent link="base_link"/>
+
+        <child link="rear_right_wheel"/>
+
+        <origin xyz="-0.20 -0.225 -0.075" rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+    </joint>
+
+<!-- ========================================================= -->
+<!-- Gazebo 4-Wheel Differential Drive                         -->
+<!-- ========================================================= -->
+
+<gazebo>
+  <plugin
+      filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+
+    <!-- Left wheels -->
+    <left_joint>front_left_wheel_joint</left_joint>
+    <left_joint>rear_left_wheel_joint</left_joint>
+
+    <!-- Right wheels -->
+    <right_joint>front_right_wheel_joint</right_joint>
+    <right_joint>rear_right_wheel_joint</right_joint>
+
+    <!-- Wheel geometry -->
+    <wheel_separation>0.45</wheel_separation>
+    <wheel_radius>0.10</wheel_radius>
+
+    <!-- Command and odometry topics -->
+    <topic>/cmd_vel</topic>
+    <odom_topic>/odom</odom_topic>
+    <tf_topic>/tf</tf_topic>
+
+    <!-- Robot frames -->
+    <frame_id>odom</frame_id>
+    <child_frame_id>base_footprint</child_frame_id>
+
+  </plugin>
+</gazebo>
+
+</robot>
