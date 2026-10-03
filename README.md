@@ -45,3 +45,4 @@ Columns:
 - anomaly detection
 - live dashboard
 - NORMAL / WARNING / CRITICAL robot health status
+
