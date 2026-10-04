@@ -39,10 +39,40 @@ Columns:
 - battery_voltage
 - battery_soc
 
+## Maintenance Dashboard
+
+The dashboard reads the existing ROS 2 telemetry topics (`/odom`, `/motor_current`,
+`/motor_temperature`, `/battery_voltage`, and `/battery_soc`). If ROS 2 is not
+available, choose **Use Historical CSV** to view `data/maintenance_data.csv`.
+Historical values are labeled as historical and are never presented as live.
+
+The dashboard is a separate process and does not alter the Gazebo simulation,
+ROS 2 publishers, or CSV logger. Run it from the repository root after sourcing
+your ROS 2 installation and workspace:
+
+```bash
+python3 -m pip install -r dashboard/requirements.txt
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+python3 -m streamlit run dashboard/app.py
+```
+
+In a separate terminal, start the existing robot and telemetry nodes as usual.
+The dashboard subscribes to these project-specific ROS 2 topics directly.
+
+To use historical data without ROS 2, install the dashboard requirements and
+run `python3 -m streamlit run dashboard/app.py`; select **Use Historical CSV**
+on the disconnected screen. A valid CSV must include all seven existing logger
+columns: `timestamp`, `linear_speed`, `angular_speed`, `motor_current`,
+`motor_temperature`, `battery_voltage`, and `battery_soc`.
+
+The Maintenance Analysis page reports descriptive statistics only. The AI
+condition assessment is a placeholder until a real model or service is
+connected.
+
 ## Planned Integration
 
 - AI classification
 - anomaly detection
-- live dashboard
 - NORMAL / WARNING / CRITICAL robot health status
 
