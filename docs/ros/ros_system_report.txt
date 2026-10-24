@@ -1,0 +1,958 @@
+==================================================
+AI-BASED ROBOTIC MAINTENANCE MONITORING
+ROS 2 SYSTEM DOCUMENTATION
+==================================================
+Generated: Sat Oct 24 07:41:02 PM IST 2026
+ROS_DISTRO: humble
+
+===== 1. INSTALLED PROJECT PACKAGES =====
+maintenance_data_logger
+maintenance_monitor
+maintenance_robot
+
+===== 2. ROS NODES =====
+/keyboard_controller
+/maintenance_ai
+/maintenance_dashboard
+/maintenance_data_logger
+/maintenance_monitor
+/robot_state_publisher
+/ros_gz_bridge
+
+===== 3. TOPICS AND MESSAGE TYPES =====
+/battery_soc [std_msgs/msg/Float32]
+/battery_voltage [std_msgs/msg/Float32]
+/cmd_vel [geometry_msgs/msg/Twist]
+/joint_states [sensor_msgs/msg/JointState]
+/maintenance_anomaly [std_msgs/msg/Float32]
+/maintenance_confidence [std_msgs/msg/Float32]
+/maintenance_reason [std_msgs/msg/String]
+/maintenance_recommendation [std_msgs/msg/String]
+/maintenance_status [std_msgs/msg/String]
+/motor_current [std_msgs/msg/Float32]
+/motor_temperature [std_msgs/msg/Float32]
+/odom [nav_msgs/msg/Odometry]
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/robot_description [std_msgs/msg/String]
+/rosout [rcl_interfaces/msg/Log]
+/tf [tf2_msgs/msg/TFMessage]
+/tf_static [tf2_msgs/msg/TFMessage]
+
+===== 4. NODE EXECUTABLES =====
+maintenance_robot keyboard_control
+maintenance_monitor maintenance_sensor_sim
+maintenance_data_logger maintenance_data_logger_node
+
+===== 5. ODOMETRY CONNECTION =====
+Type: nav_msgs/msg/Odometry
+
+Publisher count: 1
+
+Node name: ros_gz_bridge
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f9.1a.64.c9.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 4
+
+Node name: maintenance_data_logger
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d0.1b.3a.0f.00.00.00.00.00.00.12.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_monitor
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d1.1b.07.2b.00.00.00.00.00.00.12.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.15.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.15.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+===== 6. ROBOT CONTROL CONNECTION =====
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: keyboard_controller
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.34.1c.44.32.00.00.00.00.00.00.11.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: ros_gz_bridge
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f9.1a.64.c9.00.00.00.00.00.00.12.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+===== 7. VIRTUAL SENSOR TOPICS =====
+--- /motor_current ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_monitor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.d1.1b.07.2b.00.00.00.00.00.00.15.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: maintenance_data_logger
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d0.1b.3a.0f.00.00.00.00.00.00.13.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.11.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.11.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /motor_temperature ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_monitor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.d1.1b.07.2b.00.00.00.00.00.00.16.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: maintenance_data_logger
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d0.1b.3a.0f.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.12.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.12.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /battery_voltage ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_monitor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.d1.1b.07.2b.00.00.00.00.00.00.13.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: maintenance_data_logger
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d0.1b.3a.0f.00.00.00.00.00.00.15.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.13.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.13.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /battery_soc ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_monitor
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.d1.1b.07.2b.00.00.00.00.00.00.14.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: maintenance_data_logger
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d0.1b.3a.0f.00.00.00.00.00.00.16.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+===== 8. AI OUTPUT TOPICS =====
+--- /maintenance_status ---
+Type: std_msgs/msg/String
+
+Publisher count: 1
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.16.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.16.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /maintenance_confidence ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.17.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.17.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /maintenance_anomaly ---
+Type: std_msgs/msg/Float32
+
+Publisher count: 1
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.18.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/Float32
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.18.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /maintenance_reason ---
+Type: std_msgs/msg/String
+
+Publisher count: 1
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.19.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.19.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+--- /maintenance_recommendation ---
+Type: std_msgs/msg/String
+
+Publisher count: 1
+
+Node name: maintenance_ai
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: PUBLISHER
+GID: 01.0f.f4.bd.f8.1b.49.ee.00.00.00.00.00.00.1a.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: maintenance_dashboard
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.f4.bd.d7.20.4f.5d.00.00.00.00.00.00.1a.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+===== 9. ROBOT DESCRIPTION FILES =====
+src/maintenance_robot/launch/display.launch.py
+src/maintenance_robot/launch/maintenance_bringup.launch.py
+src/maintenance_robot/urdf/robot.urdf.xacro
+src/maintenance_robot/urdf/robot.urdf.xacro.backup
+src/maintenance_robot/urdf/robot.urdf.xacro.backup_before_diffdrive_fix
+src/maintenance_robot/urdf/robot.urdf.xacro.before_drive
+src/maintenance_robot/worlds/maintenance_world.sdf
+
+===== 10. DATA AND AI FILES =====
+ai/models/anomaly_detector.joblib
+ai/models/condition_classifier.joblib
+ai/models/metadata.json
+dashboard/analysis.py
+dashboard/app.py
+dashboard/csv_adapter.py
+dashboard/__init__.py
+dashboard/__pycache__/analysis.cpython-310.pyc
+dashboard/__pycache__/app.cpython-310.pyc
+dashboard/__pycache__/csv_adapter.cpython-310.pyc
+dashboard/__pycache__/ros_adapter.cpython-310.pyc
+dashboard/__pycache__/telemetry.cpython-310.pyc
+dashboard/requirements.txt
+dashboard/ros_adapter.py
+dashboard/telemetry.py
+data/maintenance_data.csv
+
+===== 11. ROS DIAGNOSTICS =====
+/opt/ros/humble/lib/python3.10/site-packages/ros2doctor/api/__init__.py: 154: UserWarning: Fail to call PackageReport class functions.
+
+   NETWORK CONFIGURATION
+inet         : 127.0.0.1
+inet4        : ['127.0.0.1']
+inet6        : ['::1']
+netmask      : 255.0.0.0
+device       : lo
+flags        : 73<RUNNING,UP,LOOPBACK>
+mtu          : 65536
+inet         : 10.60.8.217
+inet4        : ['10.60.8.217']
+ether        : f0:4e:a4:88:c4:f5
+inet6        : ['fd00::58b8:222c:b8d:d124', 'fd00::e70b:fe13:8e8f:6345', 'fe80::71b6:fbb4:a731:e9cb%eno1']
+netmask      : 255.255.240.0
+device       : eno1
+flags        : 4163<MULTICAST,RUNNING,UP,BROADCAST>
+mtu          : 1500
+broadcast    : 10.60.15.255
+inet         : 192.168.137.143
+inet4        : ['192.168.137.143']
+ether        : 20:58:43:08:3c:9c
+inet6        : ['fe80::c2bd:565e:225:9c5d%wlo1']
+netmask      : 255.255.255.0
+device       : wlo1
+flags        : 4163<MULTICAST,RUNNING,UP,BROADCAST>
+mtu          : 1500
+broadcast    : 192.168.137.255
+
+   PLATFORM INFORMATION
+system           : Linux
+platform info    : Linux-6.8.0-138-generic-x86_64-with-glibc2.35
+release          : 6.8.0-138-generic
+processor        : x86_64
+
+   QOS COMPATIBILITY LIST
+topic [type]            : /battery_soc [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /battery_soc [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /battery_soc [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_ai
+compatibility status    : OK
+topic [type]            : /battery_voltage [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /battery_voltage [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /battery_voltage [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_ai
+compatibility status    : OK
+topic [type]            : /cmd_vel [geometry_msgs/msg/Twist]
+publisher node          : keyboard_controller
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /maintenance_anomaly [std_msgs/msg/Float32]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /maintenance_confidence [std_msgs/msg/Float32]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /maintenance_reason [std_msgs/msg/String]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /maintenance_recommendation [std_msgs/msg/String]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /maintenance_status [std_msgs/msg/String]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /motor_current [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /motor_current [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /motor_current [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_ai
+compatibility status    : OK
+topic [type]            : /motor_temperature [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /motor_temperature [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /motor_temperature [std_msgs/msg/Float32]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_ai
+compatibility status    : OK
+topic [type]            : /odom [nav_msgs/msg/Odometry]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /odom [nav_msgs/msg/Odometry]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /odom [nav_msgs/msg/Odometry]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_dashboard
+compatibility status    : OK
+topic [type]            : /odom [nav_msgs/msg/Odometry]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_ai
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : keyboard_controller
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : keyboard_controller
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : keyboard_controller
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : keyboard_controller
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : keyboard_controller
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_0_8a07a54205554831b82e48d48de7a0bb
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_0_8a07a54205554831b82e48d48de7a0bb
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_0_8a07a54205554831b82e48d48de7a0bb
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_0_8a07a54205554831b82e48d48de7a0bb
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : _ros2cli_daemon_0_8a07a54205554831b82e48d48de7a0bb
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_data_logger
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_data_logger
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_data_logger
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_data_logger
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_data_logger
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_monitor
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_monitor
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_monitor
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_monitor
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_dashboard
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_dashboard
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_dashboard
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_dashboard
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_dashboard
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : robot_state_publisher
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : robot_state_publisher
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : robot_state_publisher
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : robot_state_publisher
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : robot_state_publisher
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_ai
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_ai
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_ai
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : maintenance_ai
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_data_logger
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : ros_gz_bridge
+subscriber node         : maintenance_monitor
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : ros_gz_bridge
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : ros_gz_bridge
+subscriber node         : robot_state_publisher
+compatibility status    : OK
+topic [type]            : /parameter_events [rcl_interfaces/msg/ParameterEvent]
+publisher node          : ros_gz_bridge
+subscriber node         : ros_gz_bridge
+compatibility status    : OK
+
+   RMW MIDDLEWARE
+middleware name    : rmw_fastrtps_cpp
+
+   ROS 2 INFORMATION
+distribution name      : humble
+distribution type      : ros2
+distribution status    : active
+release platforms      : {'rhel': ['8'], 'ubuntu': ['jammy']}
+
+   TOPIC LIST
+topic               : /battery_soc
+publisher count     : 1
+subscriber count    : 3
+topic               : /battery_voltage
+publisher count     : 1
+subscriber count    : 3
+topic               : /cmd_vel
+publisher count     : 1
+subscriber count    : 1
+topic               : /joint_states
+publisher count     : 0
+subscriber count    : 1
+topic               : /maintenance_anomaly
+publisher count     : 1
+subscriber count    : 1
+topic               : /maintenance_confidence
+publisher count     : 1
+subscriber count    : 1
+topic               : /maintenance_reason
+publisher count     : 1
+subscriber count    : 1
+topic               : /maintenance_recommendation
+publisher count     : 1
+subscriber count    : 1
+topic               : /maintenance_status
+publisher count     : 1
+subscriber count    : 1
+topic               : /motor_current
+publisher count     : 1
+subscriber count    : 3
+topic               : /motor_temperature
+publisher count     : 1
+subscriber count    : 3
+topic               : /odom
+publisher count     : 1
+subscriber count    : 4
+topic               : /robot_description
+publisher count     : 1
+subscriber count    : 0
+topic               : /tf
+publisher count     : 1
+subscriber count    : 0
+topic               : /tf_static
+publisher count     : 1
+subscriber count    : 0

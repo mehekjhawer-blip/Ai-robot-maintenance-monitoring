@@ -24,6 +24,7 @@ class ConditionAssessment:
     confidence: Optional[float] = None
     reason: Optional[str] = None
     recommendation: Optional[str] = None
+    anomaly_score: Optional[float] = None
 
 
 def utc_now() -> datetime:

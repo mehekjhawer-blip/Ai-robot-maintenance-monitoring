@@ -17,7 +17,7 @@
   <license>Apache-2.0</license>
 
   <buildtool_depend>
-    ament_cmake
+    ament_python
   </buildtool_depend>
 
   <depend>
@@ -35,7 +35,7 @@
   <export>
 
     <build_type>
-      ament_cmake
+      ament_python
     </build_type>
 
   </export>

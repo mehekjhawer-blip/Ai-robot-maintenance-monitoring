@@ -40,7 +40,14 @@ def render_chart(frame, title, fields, labels, time_window):
     if time_window != "All available":
         duration = {"5 minutes": 5, "15 minutes": 15, "1 hour": 60}[time_window]
         filtered = frame[frame.timestamp >= frame.timestamp.max() - timedelta(minutes=duration)]
-    fig = px.line(filtered, x="timestamp", y=fields, labels=labels, title=title)
+    fig = px.line(
+        filtered,
+        x="timestamp",
+        y=fields,
+        labels=labels,
+        title=title,
+        render_mode="svg",
+    )
     fig.update_layout(
         template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=12, r=12, t=48, b=12), legend_title_text="",
@@ -99,7 +106,7 @@ def main():
         unsafe_allow_html=True,
     )
     bridge = get_ros_bridge()
-    connected, live_readings, bridge_error = bridge.snapshot()
+    connected, live_readings, bridge_error, ai_assessment = bridge.snapshot()
 
     if "source" not in st.session_state:
         st.session_state.source = "live" if connected else "disconnected"
@@ -167,7 +174,12 @@ def main():
         return
 
     frame = readings_frame(readings)
-    nav = st.radio("Section", ["Overview", "Sensor Trends", "Maintenance Analysis"], horizontal=True, label_visibility="collapsed")
+    nav = st.radio(
+        "Section",
+        ["Overview", "AI Health", "Sensor Trends", "Maintenance Analysis"],
+        horizontal=True,
+        label_visibility="collapsed",
+    )
     if nav == "Overview":
         latest = readings[-1]
         st.markdown("### Current telemetry")
@@ -192,6 +204,165 @@ def main():
             render_chart(frame, "Motor current", ["motor_current"], {"motor_current": "A"}, time_window)
             render_chart(frame, "Robot motion", ["linear_speed", "angular_speed"], {"linear_speed": "Linear speed (m/s)", "angular_speed": "Angular speed (rad/s)"}, time_window)
         render_chart(frame, "Battery state of charge", ["battery_soc"], {"battery_soc": "%"}, time_window)
+    elif nav == "AI Health":
+        st.markdown("### AI Health Monitoring")
+        st.caption(
+            "Live machine-learning condition assessment from the "
+            "Random Forest classifier and Isolation Forest anomaly detector."
+        )
+
+        status = (ai_assessment.status or "NO DATA").upper()
+        conf = (ai_assessment.confidence or 0.0) * 100.0
+        anomaly = (ai_assessment.anomaly_score or 0.0) * 100.0
+
+        # ---------- Status cards ----------
+        status_styles = {
+            "NORMAL": {
+                "icon": "✓",
+                "color": "#35d07f",
+                "bg": "rgba(53, 208, 127, 0.14)",
+                "description": "Robot operating normally",
+            },
+            "WARNING": {
+                "icon": "⚠",
+                "color": "#ffb84d",
+                "bg": "rgba(255, 184, 77, 0.14)",
+                "description": "Abnormal behaviour detected",
+            },
+            "CRITICAL": {
+                "icon": "!",
+                "color": "#ff5c5c",
+                "bg": "rgba(255, 92, 92, 0.14)",
+                "description": "Immediate maintenance required",
+            },
+        }
+
+        cols = st.columns(3)
+
+        for col, stage in zip(cols, ["NORMAL", "WARNING", "CRITICAL"]):
+            cfg = status_styles[stage]
+            active = status == stage
+
+            border = f"2px solid {cfg['color']}" if active else "1px solid #303840"
+            opacity = "1" if active else "0.38"
+            shadow = f"0 0 24px {cfg['color']}35" if active else "none"
+            badge = "CURRENT STATE" if active else "STAGE"
+
+            with col:
+                st.html(
+                    f"""
+                    <div style="
+                        padding: 1.5rem;
+                        border-radius: 14px;
+                        border: {border};
+                        background: {cfg['bg']};
+                        opacity: {opacity};
+                        box-shadow: {shadow};
+                        min-height: 180px;
+                        text-align: center;
+                    ">
+                        <div style="
+                            font-size: 0.72rem;
+                            letter-spacing: 0.12em;
+                            color: #9ca8b3;
+                            margin-bottom: 0.5rem;
+                        ">
+                            {badge}
+                        </div>
+
+                        <div style="
+                            color: {cfg['color']};
+                            font-size: 2.2rem;
+                            font-weight: 800;
+                            line-height: 1;
+                        ">
+                            {cfg['icon']}
+                        </div>
+
+                        <div style="
+                            color: {cfg['color']};
+                            font-size: 1.5rem;
+                            font-weight: 800;
+                            margin-top: 0.6rem;
+                        ">
+                            {stage}
+                        </div>
+
+                        <div style="
+                            color: #aeb8c2;
+                            font-size: 0.85rem;
+                            margin-top: 0.55rem;
+                        ">
+                            {cfg['description']}
+                        </div>
+                    </div>
+                    """
+                )
+
+        st.markdown("")
+
+        if status == "NORMAL":
+            st.success(f"### ✓ Current AI state: NORMAL")
+        elif status == "WARNING":
+            st.warning(f"### ⚠ Current AI state: WARNING")
+        elif status == "CRITICAL":
+            st.error(f"### ⛔ Current AI state: CRITICAL")
+        else:
+            st.info("### Waiting for AI inference...")
+
+        # ---------- AI metrics ----------
+        c1, c2, c3 = st.columns(3)
+
+        with c1:
+            st.metric("AI confidence", f"{conf:.1f}%")
+
+        with c2:
+            st.metric("Anomaly score", f"{anomaly:.1f}%")
+
+        with c3:
+            st.metric("Condition", status)
+
+        st.markdown("#### Model confidence")
+        st.progress(min(max(conf / 100.0, 0.0), 1.0))
+
+        st.divider()
+
+        # ---------- Diagnosis ----------
+        left, right = st.columns(2)
+
+        with left:
+            st.markdown("#### Diagnostic reason")
+            st.info(ai_assessment.reason or "Waiting for diagnostic information…")
+
+        with right:
+            st.markdown("#### Recommended action")
+
+            recommendation = (
+                ai_assessment.recommendation
+                or "Waiting for maintenance recommendation…"
+            )
+
+            if status == "CRITICAL":
+                st.error(recommendation)
+            elif status == "WARNING":
+                st.warning(recommendation)
+            else:
+                st.success(recommendation)
+
+        st.divider()
+
+        st.markdown("#### Condition stages")
+
+        st.markdown(
+            """
+            **NORMAL** — sensor behaviour is within the model's learned healthy operating region.
+
+            **WARNING** — abnormal behaviour is developing and the system should be inspected.
+
+            **CRITICAL** — the model detects a severe condition requiring immediate maintenance attention.
+            """
+        )
+
     elif nav == "Sensor Trends":
         st.markdown("### Sensor trends")
         time_window = st.selectbox("Time range", ["5 minutes", "15 minutes", "1 hour", "All available"], index=3)
@@ -215,8 +386,26 @@ def main():
                     metric_card(name, value, unit)
         st.divider()
         st.markdown("#### AI condition assessment")
-        st.info("AI model not connected yet. No condition assessment is available.")
-        st.caption("Reserved for future model output: status · confidence · anomaly or fault reason · maintenance recommendation")
+        if ai_assessment.status:
+            status = ai_assessment.status
+            conf = (ai_assessment.confidence or 0.0) * 100.0
+            anomaly = (ai_assessment.anomaly_score or 0.0) * 100.0
+            if status == "NORMAL":
+                st.success(f"**{status}** · model confidence {conf:.1f}%")
+            elif status == "WARNING":
+                st.warning(f"**{status}** · model confidence {conf:.1f}%")
+            else:
+                st.error(f"**{status}** · model confidence {conf:.1f}%")
+            c1, c2 = st.columns(2)
+            with c1:
+                st.metric("Anomaly score", f"{anomaly:.1f}%")
+            with c2:
+                st.metric("AI confidence", f"{conf:.1f}%")
+            st.info(f"**Reason:** {ai_assessment.reason or '—'}")
+            st.caption(f"**Recommendation:** {ai_assessment.recommendation or '—'}")
+        else:
+            st.info("Waiting for the live AI inference node…")
+            st.caption("Start `python3 ai/live_inference.py` after the ROS 2 workspace is sourced.")
 
     if not historical:
         st.caption("Live view refreshes every 2 seconds.")

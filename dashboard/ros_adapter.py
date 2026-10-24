@@ -6,9 +6,9 @@ from collections import deque
 from typing import Deque, Optional
 
 try:
-    from .telemetry import TelemetryReading, utc_now
+    from .telemetry import TelemetryReading, ConditionAssessment, utc_now
 except ImportError:  # Also support ``streamlit run dashboard/app.py``.
-    from telemetry import TelemetryReading, utc_now
+    from telemetry import TelemetryReading, ConditionAssessment, utc_now
 
 
 class RosTelemetryBridge:
@@ -32,6 +32,12 @@ class RosTelemetryBridge:
         self._thread = None
         self._started = False
         self._error: Optional[str] = None
+        self._ai_status = None
+        self._ai_confidence = None
+        self._ai_anomaly = None
+        self._ai_reason = None
+        self._ai_recommendation = None
+        self._ai_received_at = 0.0
 
     def start(self) -> None:
         with self._lock:
@@ -47,7 +53,7 @@ class RosTelemetryBridge:
             import rclpy
             from nav_msgs.msg import Odometry
             from rclpy.executors import SingleThreadedExecutor
-            from std_msgs.msg import Float32
+            from std_msgs.msg import Float32, String
 
             if not rclpy.ok():
                 rclpy.init(args=None)
@@ -63,6 +69,18 @@ class RosTelemetryBridge:
                     10,
                 )
             self._node.create_subscription(Odometry, "/odom", self._on_odom, 10)
+
+            self._node.create_subscription(String, "/maintenance_status",
+                                           lambda m: self._on_ai("status", m.data), 10)
+            self._node.create_subscription(Float32, "/maintenance_confidence",
+                                           lambda m: self._on_ai("confidence", float(m.data)), 10)
+            self._node.create_subscription(Float32, "/maintenance_anomaly",
+                                           lambda m: self._on_ai("anomaly", float(m.data)), 10)
+            self._node.create_subscription(String, "/maintenance_reason",
+                                           lambda m: self._on_ai("reason", m.data), 10)
+            self._node.create_subscription(String, "/maintenance_recommendation",
+                                           lambda m: self._on_ai("recommendation", m.data), 10)
+
             while rclpy.ok():
                 self._executor.spin_once(timeout_sec=0.1)
         except Exception as exc:  # ROS 2 may be absent on the dashboard host.
@@ -90,10 +108,22 @@ class RosTelemetryBridge:
             self._values[key] = value
             self._received_at[key] = time.monotonic()
 
+    def _on_ai(self, key: str, value) -> None:
+        with self._lock:
+            setattr(self, "_ai_" + key, value)
+            self._ai_received_at = time.monotonic()
+
     def snapshot(self):
         with self._lock:
             fresh = self.REQUIRED_KEYS.issubset(self._values) and all(
                 time.monotonic() - self._received_at.get(key, 0) < 2.0
                 for key in self.REQUIRED_KEYS
             )
-            return fresh, list(self._history), self._error
+            assessment = ConditionAssessment(
+                status=self._ai_status,
+                confidence=self._ai_confidence,
+                reason=self._ai_reason,
+                recommendation=self._ai_recommendation,
+                anomaly_score=self._ai_anomaly,
+            )
+            return fresh, list(self._history), self._error, assessment
